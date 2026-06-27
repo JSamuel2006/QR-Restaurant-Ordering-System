@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Kitchen Dashboard | QR Restaurant Ordering System</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      background: var(--bg-soft);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Layout styling */
+    .chef-layout {
+      display: flex;
+      flex-grow: 1;
+      height: calc(100vh - 4.5rem);
+    }
+    
+    .chef-sidebar {
+      width: 260px;
+      background: var(--primary);
+      color: var(--bg-pure);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    
+    .chef-sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.875rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.75);
+      transition: all 0.2s ease;
+    }
+    
+    .sidebar-link:hover, .sidebar-link.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--bg-pure);
+      font-weight: 600;
+    }
+    
+    .chef-main {
+      flex-grow: 1;
+      padding: 2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .chef-header-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .chef-header-title h1 {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+    
+    .chef-header-title p {
+      font-size: 0.95rem;
+    }
+    
+    /* Kanban Layout adjustments */
+    .chef-kanban-board {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      flex-grow: 1;
+    }
+    
+    .chef-kanban-col {
+      background: var(--bg-pure);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+      min-height: 500px;
+    }
+    
+    .chef-kanban-col h3 {
+      font-size: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .chef-kanban-col h3 span {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-round);
+      font-weight: 700;
+    }
+    
+    .chef-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      background: var(--bg-soft);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .chef-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: rgba(15, 61, 46, 0.15);
+    }
+    
+    .chef-card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+    
+    .chef-card-table {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    
+    .chef-card-order-id {
+      background: var(--secondary-light);
+      color: var(--secondary);
+      font-weight: 700;
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--radius-sm);
+    }
+    
+    .chef-card-items {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+      line-height: 1.4;
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--secondary);
+    }
+    
+    .chef-card-btn {
+      width: 100%;
+      background: var(--primary);
+      color: var(--bg-pure);
+      border: none;
+      padding: 0.625rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+    
+    .chef-card-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-1px);
+    }
+    
+    .chef-card-btn.ready {
+      background: #10b981;
+    }
+    
+    .chef-card-btn.ready:hover {
+      background: #059669;
+    }
+    
+    .chef-card-btn.served {
+      background: var(--text-muted);
+    }
+    
+    .chef-card-btn.served:hover {
+      background: var(--text-main);
+    }
+    
+    .chef-card-btn.clear {
+      background: #ef4444;
+    }
+    
+    .chef-card-btn.clear:hover {
+      background: #dc2626;
+    }
+    
+    @media (max-width: 1024px) {
+      .chef-layout {
+        flex-direction: column;
+        height: auto;
+      }
+      .chef-sidebar {
+        width: 100%;
+        flex-direction: row;
+        padding: 1rem;
+      }
+      .chef-sidebar-nav {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+      }
+      .chef-kanban-board {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .chef-kanban-board {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar" style="position: relative; box-shadow: var(--shadow-sm);">
+    <div class="container navbar-container" style="height: 4.5rem;">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">QR</div>
+        <span>Smart Restaurant Ecosystem</span>
+      </a>
+      <div style="display:flex; align-items:center; gap: 1rem;">
+        <span class="badge" style="margin-bottom:0;"><i data-lucide="shield-check" style="width:16px; height:16px;"></i> SaaS Admin Center</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="chef-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="chef-sidebar">
+      <div class="chef-sidebar-nav">
+        <a href="chef.html" class="sidebar-link active">
+          <i data-lucide="cooking-pot"></i>
+          <span>Kitchen Queue</span>
+        </a>
+        <a href="layout.html" class="sidebar-link">
+          <i data-lucide="layout-grid"></i>
+          <span>Floor Map</span>
+        </a>
+        <a href="dashboard.html" class="sidebar-link">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Analytics</span>
+        </a>
+      </div>
+      
+      <div style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-align:center;">
+        v1.0.4 Production (Mock)
+      </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="chef-main">
+      
+      <!-- Top actions -->
+      <div class="chef-header-section">
+        <div class="chef-header-title">
+          <h1>Chef Kitchen Workspace</h1>
+          <p>Manage and process contactless table orders in real-time.</p>
+        </div>
+        
+        <div style="display: flex; gap: 0.75rem;">
+          <button class="btn btn-outline" onclick="addMockOrder()" style="padding: 0.5rem 1.25rem; font-size: 0.875rem;">
+            <i data-lucide="plus" style="width:16px; height:16px;"></i> Mock Table Order
+          </button>
+          <button class="btn btn-white" onclick="resetOrders()" style="padding: 0.5rem 1.25rem; font-size: 0.875rem;">
+            <i data-lucide="rotate-ccw" style="width:16px; height:16px;"></i> Clear All Orders
+          </button>
+        </div>
+      </div>
+      
+      <!-- Kanban Board -->
+      <div class="chef-kanban-board">
+        
+        <!-- COLUMN: NEW -->
+        <div class="chef-kanban-col">
+          <h3>
+            <span>New Orders</span>
+            <span id="count-new">0</span>
+          </h3>
+          <div id="col-new" style="display:flex; flex-direction:column; gap:1rem; flex-grow:1;">
+            <!-- Cards go here -->
+          </div>
+        </div>
+        
+        <!-- COLUMN: PREPARING -->
+        <div class="chef-kanban-col">
+          <h3>
+            <span>Preparing</span>
+            <span id="count-preparing">0</span>
+          </h3>
+          <div id="col-preparing" style="display:flex; flex-direction:column; gap:1rem; flex-grow:1;">
+            <!-- Cards go here -->
+          </div>
+        </div>
+        
+        <!-- COLUMN: READY -->
+        <div class="chef-kanban-col">
+          <h3>
+            <span>Ready to Serve</span>
+            <span id="count-ready">0</span>
+          </h3>
+          <div id="col-ready" style="display:flex; flex-direction:column; gap:1rem; flex-grow:1;">
+            <!-- Cards go here -->
+          </div>
+        </div>
+        
+        <!-- COLUMN: SERVED -->
+        <div class="chef-kanban-col">
+          <h3>
+            <span>Delivered / Served</span>
+            <span id="count-served">0</span>
+          </h3>
+          <div id="col-served" style="display:flex; flex-direction:column; gap:1rem; flex-grow:1;">
+            <!-- Cards go here -->
+          </div>
+        </div>
+        
+      </div>
+      
+    </main>
+    
+  </div>
+
+  <script>
+    // Initialize standard mock orders if empty
+    function ensureMockData() {
+      const orders = localStorage.getItem('restaurant_orders');
+      if (!orders) {
+        const initialOrders = [
+          { id: 101, table: "01", items: "1x Truffle Mushroom Burger, 1x Cucumber Mint Cooler", status: "preparing", time: "09:42 PM" },
+          { id: 102, table: "03", items: "2x Margherita Classica, 2x Hibiscus Herbal Tea", status: "new", time: "09:48 PM" },
+          { id: 103, table: "08", items: "1x Warm Chocolate Lava, 1x Classic Tiramisu Cup", status: "ready", time: "09:35 PM" }
+        ];
+        localStorage.setItem('restaurant_orders', JSON.stringify(initialOrders));
+      }
+    }
+
+    // Refresh Kanban columns
+    function renderBoard() {
+      ensureMockData();
+      const orders = JSON.parse(localStorage.getItem('restaurant_orders') || '[]');
+      
+      const cols = {
+        new: document.getElementById('col-new'),
+        preparing: document.getElementById('col-preparing'),
+        ready: document.getElementById('col-ready'),
+        served: document.getElementById('col-served')
+      };
+      
+      const counts = { new: 0, preparing: 0, ready: 0, served: 0 };
+      
+      // Clear current lists
+      Object.values(cols).forEach(col => col.innerHTML = '');
+      
+      orders.forEach(order => {
+        counts[order.status]++;
+        
+        const card = document.createElement('div');
+        card.className = 'chef-card';
+        
+        let buttonHtml = '';
+        if (order.status === 'new') {
+          buttonHtml = `<button class="chef-card-btn" onclick="advanceOrder(${order.id}, 'preparing')"><i data-lucide="flame" style="width:16px;"></i> Start Cooking</button>`;
+        } else if (order.status === 'preparing') {
+          buttonHtml = `<button class="chef-card-btn ready" onclick="advanceOrder(${order.id}, 'ready')"><i data-lucide="check" style="width:16px;"></i> Mark Ready</button>`;
+        } else if (order.status === 'ready') {
+          buttonHtml = `<button class="chef-card-btn served" onclick="advanceOrder(${order.id}, 'served')"><i data-lucide="bell" style="width:16px;"></i> Deliver & Serve</button>`;
+        } else if (order.status === 'served') {
+          buttonHtml = `<button class="chef-card-btn clear" onclick="deleteOrder(${order.id})"><i data-lucide="trash-2" style="width:16px;"></i> Complete & Clear</button>`;
+        }
+
+        card.innerHTML = `
+          <div class="chef-card-meta">
+            <span class="chef-card-table">Table ${order.table.padStart(2, '0')}</span>
+            <span class="chef-card-order-id">#${order.id}</span>
+          </div>
+          <div class="chef-card-items">${order.items}</div>
+          <div class="chef-card-meta" style="margin-bottom:1rem;">
+            <span><i data-lucide="clock" style="width:12px; height:12px; vertical-align:middle; margin-right:4px;"></i> ${order.time}</span>
+          </div>
+          ${buttonHtml}
+        `;
+        
+        cols[order.status].appendChild(card);
+      });
+      
+      // Update header counters
+      Object.keys(counts).forEach(status => {
+        document.getElementById(`count-${status}`).textContent = counts[status];
+      });
+      
+      lucide.createIcons();
+    }
+
+    // Advance order state in localStorage
+    function advanceOrder(id, nextStatus) {
+      let orders = JSON.parse(localStorage.getItem('restaurant_orders') || '[]');
+      const order = orders.find(o => o.id === id);
+      if (order) {
+        order.status = nextStatus;
+        localStorage.setItem('restaurant_orders', JSON.stringify(orders));
+        renderBoard();
+      }
+    }
+
+    // Delete completed order
+    function deleteOrder(id) {
+      let orders = JSON.parse(localStorage.getItem('restaurant_orders') || '[]');
+      orders = orders.filter(o => o.id !== id);
+      localStorage.setItem('restaurant_orders', JSON.stringify(orders));
+      renderBoard();
+    }
+
+    // Reset everything
+    function resetOrders() {
+      localStorage.removeItem('restaurant_orders');
+      renderBoard();
+    }
+
+    // Generate random mock order
+    function addMockOrder() {
+      const mockItems = [
+        "1x Spicy Crispy Chicken, 1x Tiramisu",
+        "2x Truffle Mushroom Burger, 1x Garlic Herb Fries",
+        "1x Margherita Classica, 1x Cucumber Cooler",
+        "1x Warm Chocolate Lava, 1x Cold Brew Tea"
+      ];
+      
+      const tables = ["01", "02", "04", "07", "09", "12"];
+      
+      const newOrder = {
+        id: Math.floor(100 + Math.random() * 900),
+        table: tables[Math.floor(Math.random() * tables.length)],
+        items: mockItems[Math.floor(Math.random() * mockItems.length)],
+        status: 'new',
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      
+      let orders = JSON.parse(localStorage.getItem('restaurant_orders') || '[]');
+      orders.push(newOrder);
+      localStorage.setItem('restaurant_orders', JSON.stringify(orders));
+      renderBoard();
+    }
+
+    // Check localStorage changes from customer tab live!
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'restaurant_orders') {
+        renderBoard();
+      }
+    });
+
+    // Run interval check for local changes since storage event doesn't trigger on same tab
+    setInterval(renderBoard, 1500);
+
+    // Initial load
+    renderBoard();
+  </script>
+</body>
+</html>

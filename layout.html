@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Table Floor Layout | QR Restaurant Ordering System</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      background: var(--bg-soft);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .layout-workspace {
+      display: flex;
+      flex-grow: 1;
+      height: calc(100vh - 4.5rem);
+    }
+    
+    .layout-sidebar {
+      width: 260px;
+      background: var(--primary);
+      color: var(--bg-pure);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    
+    .layout-sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.875rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.75);
+      transition: all 0.2s ease;
+    }
+    
+    .sidebar-link:hover, .sidebar-link.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--bg-pure);
+      font-weight: 600;
+    }
+    
+    .layout-main {
+      flex-grow: 1;
+      padding: 2.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    
+    .layout-header-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .layout-header-title h1 {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+    
+    /* Layout map styling */
+    .floor-plan-card {
+      background: var(--bg-pure);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    
+    .floor-grid-interactive {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem;
+    }
+    
+    .floor-table {
+      background: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    
+    .floor-table:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .floor-table-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    
+    .floor-table-status {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-round);
+      font-weight: 700;
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    /* Legend styling */
+    .floor-legend {
+      display: flex;
+      gap: 2rem;
+      background: var(--bg-pure);
+      padding: 1rem 2rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      align-self: flex-start;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+    
+    @media (max-width: 1024px) {
+      .layout-workspace {
+        flex-direction: column;
+        height: auto;
+      }
+      .layout-sidebar {
+        width: 100%;
+        flex-direction: row;
+        padding: 1rem;
+      }
+      .layout-sidebar-nav {
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-around;
+      }
+      .floor-grid-interactive {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .floor-grid-interactive {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar" style="position: relative; box-shadow: var(--shadow-sm);">
+    <div class="container navbar-container" style="height: 4.5rem;">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">QR</div>
+        <span>Smart Restaurant Ecosystem</span>
+      </a>
+      <div style="display:flex; align-items:center; gap: 1rem;">
+        <span class="badge" style="margin-bottom:0;"><i data-lucide="shield-check" style="width:16px; height:16px;"></i> SaaS Admin Center</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout-workspace">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="layout-sidebar">
+      <div class="layout-sidebar-nav">
+        <a href="chef.html" class="sidebar-link">
+          <i data-lucide="cooking-pot"></i>
+          <span>Kitchen Queue</span>
+        </a>
+        <a href="layout.html" class="sidebar-link active">
+          <i data-lucide="layout-grid"></i>
+          <span>Floor Map</span>
+        </a>
+        <a href="dashboard.html" class="sidebar-link">
+          <i data-lucide="bar-chart-3"></i>
+          <span>Analytics</span>
+        </a>
+      </div>
+      
+      <div style="font-size:0.75rem; color:rgba(255,255,255,0.4); text-align:center;">
+        v1.0.4 Production (Mock)
+      </div>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="layout-main">
+      
+      <div class="layout-header-section">
+        <div class="layout-header-title">
+          <h1>Digital Restaurant Layout</h1>
+          <p>Real-time dining room floor overview and table statuses.</p>
+        </div>
+        
+        <div class="floor-legend">
+          <div class="legend-item">
+            <span class="legend-color" style="background:#ecfdf5; border:1px solid #10b981;"></span>
+            <span>Available</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background:var(--secondary-light); border:1px solid var(--secondary);"></span>
+            <span>Cooking</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background:#fef2f2; border:1px solid #ef4444;"></span>
+            <span>Ready to Serve</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Interactive Grid Map -->
+      <div class="floor-plan-card">
+        <div class="floor-grid-interactive" id="table-floor-grid">
+          <!-- Tables generated dynamically by JS -->
+        </div>
+      </div>
+      
+    </main>
+    
+  </div>
+
+  <!-- Detail Modal Popup -->
+  <div class="modal-overlay" id="floor-detail-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeFloorModal()"><i data-lucide="x"></i></button>
+      <h3 id="modal-table-title" style="font-size:1.75rem; margin-bottom:0.5rem;">Table 04</h3>
+      <span class="floor-table-status" id="modal-table-status" style="display:inline-block; margin-bottom:1.5rem;">Active</span>
+      
+      <div style="border-top:1px solid var(--border-light); padding-top:1.5rem; margin-bottom:1.5rem;">
+        <h4 style="font-size:0.95rem; color:var(--primary); margin-bottom:0.75rem; font-weight:700;">Current Order Detail</h4>
+        <div id="modal-order-content" style="background:var(--bg-soft); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--border-light); max-height:180px; overflow-y:auto;">
+          <!-- Items description -->
+        </div>
+      </div>
+      
+      <div style="display:flex; flex-direction:column; gap:0.75rem;">
+        <a id="modal-launch-qr" href="#" target="_blank" class="btn btn-primary" style="font-size:0.95rem; padding:0.75rem;">
+          <i data-lucide="external-link" style="width:16px;"></i> Scan QR / Launch Menu
+        </a>
+        <button id="modal-clear-btn" class="btn btn-outline" style="font-size:0.95rem; padding:0.75rem;">
+          <i data-lucide="rotate-ccw" style="width:16px;"></i> Clear Table Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tableCount = 12;
+
+    function renderFloorMap() {
+      const grid = document.getElementById('table-floor-grid');
+      grid.innerHTML = '';
+      
+      // Read orders from LocalStorage
+      const orders = JSON.parse(localStorage.getItem('restaurant_orders') || '[]');
+      
+      for (let i = 1; i <= tableCount; i++) {
+        const tableStr = String(i).padStart(2, '0');
+        const activeOrder = orders.find(o => o.table === tableStr && o.status !== 'served');
+        
+        let status = 'available';
+        let bgStyle = 'background: #ecfdf5; border-color: #10b981;';
+        let textStyle = 'background: #d1fae5; color: #047857;';
+        
+        if (activeOrder) {
+          if (activeOrder.status === 'new' || activeOrder.status === 'preparing') {
+            status = 'cooking';
+            bgStyle = 'background: var(--secondary-light); border-color: var(--secondary);';
+            textStyle = 'background: #ffedd5; color: #c2410c;';
+          } else if (activeOrder.status === 'ready') {
+            status = 'ready to serve';
+            bgStyle = 'background: #fef2f2; border-color: #ef4444;';
+            textStyle = 'background: #fee2e2; color: #b91c1c; animation: pulse-anim 1.5s infinite;';
+          }
+        }
+        
+        const table = document.createElement('div');
+        table.className = 'floor-table';
+        table.style = bgStyle;
+        table.setAttribute('onclick', `openTableDetails('${tableStr}', '${status}', ${activeOrder ? activeOrder.id : 'null'})`);
+        table.innerHTML = `
+          <span class="floor-table-num">Table ${tableStr}</span>
+          <span class="floor-table-status" style="${textStyle}">${status}</span>
+        `;
+        
+        grid.appendChild(table);
+      }
+      
+      lucide.createIcons();
+    }
+
+    function openTableDetails(tableNum, status, orderId) {
+      const modal = document.getElementById('floor-detail-modal');
+      const title = document.getElementById('modal-table-title');
+      const statusBadge = document.getElementById('modal-table-status');
+      const content = document.getElementById('modal-order-content');
+      const launchLink = document.getElementById('modal-launch-qr');
+      const clearBtn = document.getElementById('modal-clear-btn');
+      
+      title.textContent = `Table ${tableNum}`;
+      statusBadge.textContent = status;
+      statusBadge.className = 'floor-table-status';
+      
+      if (status === 'available') {
+        statusBadge.style = 'background: #d1fae5; color: #047857; display:inline-block;';
+        content.innerHTML = `<p style="font-size:0.875rem; color:var(--text-muted);">No active order. Click scan link to launch a mock client device menu.</p>`;
+        clearBtn.style.display = 'none';
+      } else {
+        const orders = JSON.parse(localStorage.getItem('restaurant_orders') || '[]');
+        const order = orders.find(o => o.id === orderId);
+        
+        if (status === 'cooking') {
+          statusBadge.style = 'background: #ffedd5; color: #c2410c; display:inline-block;';
+        } else {
+          statusBadge.style = 'background: #fee2e2; color: #b91c1c; display:inline-block;';
+        }
+        
+        content.innerHTML = `
+          <div style="font-weight:700; font-size:0.85rem; margin-bottom:0.5rem; color:var(--secondary);">Order #${order.id} @ ${order.time}</div>
+          <div style="font-size:0.9rem; color:var(--text-main); font-weight:500;">${order.items}</div>
+        `;
+        
+        clearBtn.style.display = 'block';
+        clearBtn.onclick = () => {
+          let updatedOrders = orders.filter(o => o.id !== orderId);
+          localStorage.setItem('restaurant_orders', JSON.stringify(updatedOrders));
+          closeFloorModal();
+          renderFloorMap();
+        };
+      }
+      
+      launchLink.href = `customer.html?table=${tableNum}`;
+      modal.classList.add('active');
+    }
+
+    function closeFloorModal() {
+      document.getElementById('floor-detail-modal').classList.remove('active');
+    }
+
+    // Refresh every 1.5s to get live customer scan updates
+    setInterval(renderFloorMap, 1500);
+
+    // Initial render
+    renderFloorMap();
+  </script>
+</body>
+</html>

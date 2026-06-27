@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart QR Restaurant Ordering System | Modern SaaS Platform</title>
+  <meta name="description" content="Transform your restaurant into a smarter, faster, and contactless dining experience. Explore our high-fidelity interactive SaaS prototype." />
+  <link rel="stylesheet" href="/style.css">
+  <!-- Lucide Icons for beautiful minimalist vector icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="#" class="logo">
+        <div class="logo-icon">QR</div>
+        <span>Smart QR Dine</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#experience">Workflow</a></li>
+        <li><a href="#interactive-demo">Interactive Demo</a></li>
+        <li><a href="#prototypes">Prototypes</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="#prototypes" class="btn btn-outline" style="padding: 0.5rem 1.25rem; font-size: 0.9rem;">Launch Prototypes</a>
+        <a href="dashboard.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.9rem;">SaaS Dashboard</a>
+      </div>
+      
+      <button class="menu-toggle">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="section hero">
+    <!-- Decorative floating orbs -->
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-mouse-glow" id="hero-glow"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content reveal-up active">
+        <span class="badge"><i data-lucide="sparkles" style="width: 14px; height: 14px; color: var(--secondary)"></i> Next-Gen Restaurant SaaS</span>
+        <h1>Smart QR Restaurant <span class="gradient-text">Ordering System</span></h1>
+        <p>Transform your restaurant into a smarter, faster, and contactless dining experience. Increase table turnover by 30% and eliminate order delays entirely.</p>
+        <div class="hero-btns">
+          <a href="#interactive-demo" class="btn btn-primary">Try Live Demo <i data-lucide="play-circle"></i></a>
+          <a href="#features" class="btn btn-white">Explore Features</a>
+        </div>
+      </div>
+      
+      <!-- Premium Floating Mockup Frames -->
+      <div class="hero-visuals reveal-up active">
+        
+        <!-- Laptop Mockup -->
+        <div class="laptop-mockup float">
+          <div class="laptop-screen">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:6px;">
+              <span style="font-size:0.6rem; font-weight:700; color:var(--primary);">Chef Dashboard</span>
+              <span style="font-size:0.5rem; background:#fee2e2; color:#b91c1c; padding:2px 6px; border-radius:4px; font-weight:700;">2 New Orders</span>
+            </div>
+            
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px; flex-grow:1; margin-top:8px;">
+              <div style="background:var(--bg-pure); border:1px solid var(--border-light); padding:6px; border-radius:6px; font-size:0.5rem;">
+                <div style="font-weight:700; color:var(--primary); display:flex; justify-content:space-between;"><span>Table 04</span><span style="color:var(--secondary);">#129</span></div>
+                <div style="color:var(--text-muted); margin-top:4px;">1x Truffle Burger<br>1x Cucumber Drink</div>
+              </div>
+              <div style="background:var(--bg-pure); border:1px solid var(--border-light); padding:6px; border-radius:6px; font-size:0.5rem;">
+                <div style="font-weight:700; color:var(--primary); display:flex; justify-content:space-between;"><span>Table 01</span><span style="color:var(--secondary);">#130</span></div>
+                <div style="color:var(--text-muted); margin-top:4px;">2x Margherita Pizza<br>2x Herbal Soda</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Phone Mockup -->
+        <div class="phone-mockup float-delayed">
+          <div class="phone-screen">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-light); padding-bottom:4px; margin-bottom:6px;">
+              <span style="font-weight:800; color:var(--primary); font-size:0.55rem;">Gourmet Garden</span>
+              <span style="background:var(--secondary); color:#fff; font-size:0.45rem; padding:1px 4px; border-radius:4px; font-weight:700;">Table 04</span>
+            </div>
+            <div style="height:4px; width:40px; margin-bottom:8px;" class="skeleton"></div>
+            <div style="display:flex; gap:6px; margin-bottom:8px;">
+              <div style="flex:1; height:32px; border-radius:4px;" class="skeleton"></div>
+              <div style="flex:1; height:32px; border-radius:4px;" class="skeleton"></div>
+            </div>
+            <div style="height:3px; width:100%; margin-bottom:4px;" class="skeleton"></div>
+            <div style="height:3px; width:80%; margin-bottom:4px;" class="skeleton"></div>
+            
+            <div style="margin-top:20px; background:var(--primary); color:#fff; padding:6px; border-radius:6px; text-align:center; font-weight:700; font-size:0.5rem;">
+              View Digital Menu
+            </div>
+          </div>
+        </div>
+        
+        <!-- Floating Dashboard Card -->
+        <div class="dashboard-floating-card float" style="animation-delay:1.5s;">
+          <div style="background:var(--secondary-light); color:var(--secondary); width:2rem; height:2rem; border-radius:50%; display:flex; align-items:center; justify-content:center;">
+            <i data-lucide="trending-up" style="width:16px; height:16px;"></i>
+          </div>
+          <div>
+            <div style="font-size:0.7rem; color:var(--text-muted); font-weight:600;">Avg. Service Speed</div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--primary);">-35% Wait Time</div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Statistics Counters -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" data-target="850" data-suffix="+">0</div>
+        <div class="stat-label">Restaurants Live</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="12400" data-suffix="+">0</div>
+        <div class="stat-label">Tables Managed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="450" data-suffix="K+">0</div>
+        <div class="stat-label">Orders Processed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="8" data-suffix="m">0</div>
+        <div class="stat-label">Avg. Service Speed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="98" data-suffix="%">0</div>
+        <div class="stat-label">Customer Satisfaction</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" data-target="94" data-suffix="%">0</div>
+        <div class="stat-label">Kitchen Efficiency</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trusted By Social Proof Bar -->
+  <section class="trusted-bar">
+    <div class="container">
+      <div class="trusted-label">Trusted by 850+ restaurants worldwide</div>
+      <div class="integrations-marquee">
+        <div class="marquee-track">
+          <div class="marquee-item"><i data-lucide="utensils" style="width:20px;height:20px;"></i> Bistro Verdi</div>
+          <div class="marquee-item"><i data-lucide="coffee" style="width:20px;height:20px;"></i> The Urban Roast</div>
+          <div class="marquee-item"><i data-lucide="chef-hat" style="width:20px;height:20px;"></i> Gourmet Garden</div>
+          <div class="marquee-item"><i data-lucide="grape" style="width:20px;height:20px;"></i> Vineyard Kitchen</div>
+          <div class="marquee-item"><i data-lucide="flame" style="width:20px;height:20px;"></i> Fire & Smoke BBQ</div>
+          <div class="marquee-item"><i data-lucide="fish" style="width:20px;height:20px;"></i> Ocean Fresh Sushi</div>
+          <div class="marquee-item"><i data-lucide="pizza" style="width:20px;height:20px;"></i> Napoli Express</div>
+          <div class="marquee-item"><i data-lucide="salad" style="width:20px;height:20px;"></i> Green Bowl Co.</div>
+          <!-- Duplicate for seamless scroll -->
+          <div class="marquee-item"><i data-lucide="utensils" style="width:20px;height:20px;"></i> Bistro Verdi</div>
+          <div class="marquee-item"><i data-lucide="coffee" style="width:20px;height:20px;"></i> The Urban Roast</div>
+          <div class="marquee-item"><i data-lucide="chef-hat" style="width:20px;height:20px;"></i> Gourmet Garden</div>
+          <div class="marquee-item"><i data-lucide="grape" style="width:20px;height:20px;"></i> Vineyard Kitchen</div>
+          <div class="marquee-item"><i data-lucide="flame" style="width:20px;height:20px;"></i> Fire & Smoke BBQ</div>
+          <div class="marquee-item"><i data-lucide="fish" style="width:20px;height:20px;"></i> Ocean Fresh Sushi</div>
+          <div class="marquee-item"><i data-lucide="pizza" style="width:20px;height:20px;"></i> Napoli Express</div>
+          <div class="marquee-item"><i data-lucide="salad" style="width:20px;height:20px;"></i> Green Bowl Co.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Restaurant of the Future Experience Scroll Section -->
+  <section class="section experience" id="experience">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge orange">Interactive Workflow</span>
+        <h2>Restaurant of the Future Experience</h2>
+        <p>Follow a seamless guest dining workflow powered by our QR software suite. Scroll to see the journey unfold.</p>
+      </div>
+      
+      <div class="exp-wrapper">
+        <!-- Sticky Phone Preview -->
+        <div class="exp-sticky-visual reveal-up">
+          <div class="exp-device-container">
+            <div class="exp-device-screen" id="exp-screen">
+              <i data-lucide="utensils" id="exp-icon" style="width:48px; height:48px; color:var(--primary); margin-bottom:1.5rem;"></i>
+              <h4 id="exp-screen-title" style="font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:0.5rem;">Welcome to Diner</h4>
+              <p id="exp-screen-desc" style="font-size:0.875rem; color:var(--text-muted);">Please sit down and scan the table QR code to start.</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Step Descriptions -->
+        <div class="exp-steps">
+          
+          <div class="exp-step-card reveal-up active" data-step="0">
+            <span class="exp-step-num">1</span>
+            <h3>Customer Enters Restaurant</h3>
+            <p>A guest walks into the dining room and sits at an available table. No need to wait for a host to bring a physical menu.</p>
+          </div>
+          
+          <div class="exp-step-card reveal-up" data-step="1">
+            <span class="exp-step-num">2</span>
+            <h3>Select Table & Scan QR</h3>
+            <p>Every table is equipped with a distinct, premium QR code decal. The customer opens their default smartphone camera and scans the code.</p>
+          </div>
+          
+          <div class="exp-step-card reveal-up" data-step="2">
+            <span class="exp-step-num">3</span>
+            <h3>Digital Menu Opens Instantly</h3>
+            <p>No app install required. A responsive, beautiful digital menu loads in milliseconds in the web browser. Guests filter by categories and view ingredients.</p>
+          </div>
+          
+          <div class="exp-step-card reveal-up" data-step="3">
+            <span class="exp-step-num">4</span>
+            <h3>Customer Orders & Customizes</h3>
+            <p>Guests add items to the smart cart, specify cooking preferences (e.g. well done, gluten-free), and click 'Send to Kitchen'.</p>
+          </div>
+          
+          <div class="exp-step-card reveal-up" data-step="4">
+            <span class="exp-step-num">5</span>
+            <h3>Chef Receives Order on Kanban</h3>
+            <p>The order pops up on the digital Chef Dashboard instantly, categorized by table number, with visual labels for preparation status.</p>
+          </div>
+          
+          <div class="exp-step-card reveal-up" data-step="5">
+            <span class="exp-step-num">6</span>
+            <h3>Food Served & Delight</h3>
+            <p>Kitchen marks the order 'Ready'. Food is run immediately to the correct table. The happy guest reviews order timeline in real-time.</p>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Story Timeline -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge">Guest Case Study</span>
+        <h2>Frictionless Customer Story</h2>
+        <p>See how Alex's dinner experience is optimized from start to finish.</p>
+      </div>
+      
+      <div class="story-timeline reveal-up">
+        <div class="timeline-progress-bar" id="timeline-prog"></div>
+        
+        <div class="story-item active" data-progress="15">
+          <div class="story-icon"><i data-lucide="user"></i></div>
+          <div class="story-content-card">
+            <h3>Meet Alex</h3>
+            <p>Alex sits at Table 04, looking to order a premium cheeseburger and a cold cooler. He spots the QR table emblem.</p>
+          </div>
+        </div>
+        
+        <div class="story-item" data-progress="45">
+          <div class="story-icon"><i data-lucide="qr-code"></i></div>
+          <div class="story-content-card">
+            <h3>Instantly Scans & Browses</h3>
+            <p>Alex scans the QR code with his iPhone. The premium restaurant menu launches instantly with rich descriptions.</p>
+          </div>
+        </div>
+        
+        <div class="story-item" data-progress="70">
+          <div class="story-icon"><i data-lucide="shopping-bag"></i></div>
+          <div class="story-content-card">
+            <h3>Cart Submission</h3>
+            <p>Alex customizes his burger ingredients and submits his order. The cart syncs in real-time with the local storage network.</p>
+          </div>
+        </div>
+        
+        <div class="story-item" data-progress="100">
+          <div class="story-icon"><i data-lucide="chef-hat"></i></div>
+          <div class="story-content-card">
+            <h3>Chef Cooking & Served</h3>
+            <p>The chef accepts the order on the tablet dashboard, prepares the meal, and runners bring hot, fresh food within minutes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works cards -->
+  <section class="section" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge orange">Frictionless Framework</span>
+        <h2>How The Technology Connects</h2>
+        <p>Four simple operational phases optimized to drive revenue and enhance workflows.</p>
+      </div>
+      
+      <div class="how-grid reveal-up">
+        <div class="how-card">
+          <div class="how-icon-wrapper"><i data-lucide="qr-code"></i></div>
+          <h3>1. Scan QR Code</h3>
+          <p>Guests scan unique table QR code decals. No download required.</p>
+          <span class="how-arrow"><i data-lucide="arrow-right"></i></span>
+        </div>
+        <div class="how-card">
+          <div class="how-icon-wrapper"><i data-lucide="book-open"></i></div>
+          <h3>2. Browse Menu</h3>
+          <p>Explore categorized items, diet tags, and prices in browser.</p>
+          <span class="how-arrow"><i data-lucide="arrow-right"></i></span>
+        </div>
+        <div class="how-card">
+          <div class="how-icon-wrapper"><i data-lucide="shopping-cart"></i></div>
+          <h3>3. Add to Cart</h3>
+          <p>Add items, review pricing list, and place order directly.</p>
+          <span class="how-arrow"><i data-lucide="arrow-right"></i></span>
+        </div>
+        <div class="how-card">
+          <div class="how-icon-wrapper"><i data-lucide="chef-hat"></i></div>
+          <h3>4. Chef Receives</h3>
+          <p>The kitchen kitchen board updates and begins cook processing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive QR Demo -->
+  <section class="section" id="interactive-demo">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge">Interactive Simulation</span>
+        <h2>Live Platform Demonstration</h2>
+        <p>Test the order transmission cycle directly from this sandbox interface. Click start and observe the phone screen's updates.</p>
+      </div>
+      
+      <div class="qr-demo-wrapper reveal-up">
+        <!-- Visuals Column -->
+        <div class="qr-demo-visuals">
+          <div class="qr-code-interactive">
+            <div class="qr-scanner-line"></div>
+            <i data-lucide="qr-code" style="width:100%; height:100%; color:var(--primary);"></i>
+          </div>
+          
+          <div class="demo-phone">
+            <div class="demo-screen-content">
+              <!-- Step 0: Ready -->
+              <div class="demo-screen-step active" id="dstep-0">
+                <i data-lucide="camera" style="width:36px; height:36px; color:var(--primary); margin-bottom:1rem;"></i>
+                <div style="font-weight:800; font-size:0.95rem; color:var(--primary);">Point Camera</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Scan the table QR code to run client menu</div>
+                <button class="demo-btn-start">Start Demo</button>
+              </div>
+              
+              <!-- Step 1: Loading Menu -->
+              <div class="demo-screen-step" id="dstep-1">
+                <i data-lucide="loader" class="pulse" style="width:36px; height:36px; color:var(--secondary); margin-bottom:1rem;"></i>
+                <div style="font-weight:800; font-size:0.95rem; color:var(--primary);">Resolving URL...</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Connecting to Table 04 dashboard</div>
+              </div>
+              
+              <!-- Step 2: Menu open -->
+              <div class="demo-screen-step" id="dstep-2">
+                <i data-lucide="utensils-crosses" style="width:36px; height:36px; color:var(--primary); margin-bottom:1rem;"></i>
+                <div style="font-weight:800; font-size:0.95rem; color:var(--primary);">Gourmet Menu</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Adding 1x Mushroom Cheeseburger to cart</div>
+              </div>
+              
+              <!-- Step 3: Order sent -->
+              <div class="demo-screen-step" id="dstep-3">
+                <i data-lucide="send" style="width:36px; height:36px; color:#10b981; margin-bottom:1rem;"></i>
+                <div style="font-weight:800; font-size:0.95rem; color:var(--primary);">Sending to Kitchen</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Order sent to Chef Kanban queue</div>
+              </div>
+              
+              <!-- Step 4: Preparing -->
+              <div class="demo-screen-step" id="dstep-4">
+                <i data-lucide="flame" style="width:36px; height:36px; color:var(--secondary); margin-bottom:1rem;"></i>
+                <div style="font-weight:800; font-size:0.95rem; color:var(--primary);">Chef Preparing</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Live tracking active on customer's phone</div>
+              </div>
+              
+              <!-- Step 5: Served -->
+              <div class="demo-screen-step" id="dstep-5">
+                <i data-lucide="party-popper" style="width:36px; height:36px; color:#10b981; margin-bottom:1rem;"></i>
+                <div style="font-weight:800; font-size:0.95rem; color:var(--primary);">Food Served!</div>
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Delivered hot and fresh. Bon Appetit!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Info Column -->
+        <div class="qr-demo-info">
+          <span class="badge">Realtime Ecosystem</span>
+          <h3 style="font-size:2rem; margin-bottom:1rem;">Fully Automated Pipeline</h3>
+          <p style="margin-bottom:1.5rem;">See how the system communicates without human interaction. This frontend logic connects table actions to the dashboard using simulated storage networks.</p>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem;">
+            <li style="display:flex; align-items:center; gap:0.5rem; font-weight:600; font-size:0.95rem;"><i data-lucide="check-circle-2" style="color:#10b981; width:18px;"></i> Ultra-fast URL loading</li>
+            <li style="display:flex; align-items:center; gap:0.5rem; font-weight:600; font-size:0.95rem;"><i data-lucide="check-circle-2" style="color:#10b981; width:18px;"></i> Kitchen ticket auto-printer fallback</li>
+            <li style="display:flex; align-items:center; gap:0.5rem; font-weight:600; font-size:0.95rem;"><i data-lucide="check-circle-2" style="color:#10b981; width:18px;"></i> Live local storage synchronization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge orange">Product Suite</span>
+        <h2>High-Performance Features</h2>
+        <p>Everything you need to orchestrate a premium contactless dining workspace.</p>
+      </div>
+      
+      <div class="features-grid reveal-up">
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="qr-code"></i></div>
+          <h3>QR-Based Ordering</h3>
+          <p>Unique codes dynamically assigned to each table location.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="tablet"></i></div>
+          <h3>Digital Menu</h3>
+          <p>Easily filter allergens, ingredients, and search food titles.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="shopping-bag"></i></div>
+          <h3>Smart Cart</h3>
+          <p>Allow guests to customize recipes and review checkout prices.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="layout-grid"></i></div>
+          <h3>Table Identification</h3>
+          <p>Eliminate mistakes by automatically tracking which table ordered.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="clock"></i></div>
+          <h3>Order Tracking</h3>
+          <p>Live order progress (Received, Preparing, Ready, Served).</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="cooking-pot"></i></div>
+          <h3>Chef Dashboard</h3>
+          <p>Kanban order view optimized for quick tickets updates.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="pocket"></i></div>
+          <h3>Contactless Dining</h3>
+          <p>Frictionless service model reducing direct staff dependencies.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="zap"></i></div>
+          <h3>Faster Service</h3>
+          <p>Direct pipeline cuts ordering time down by 10 minutes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="smartphone"></i></div>
+          <h3>Mobile Friendly</h3>
+          <p>Optimized interface scaling from tiny screens to large desktops.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="navigation"></i></div>
+          <h3>Easy Navigation</h3>
+          <p>Clean interface tabs designed for quick interaction.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="monitor"></i></div>
+          <h3>Modern SaaS UI</h3>
+          <p>Minimalist, beautiful designs loaded with premium elements.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon"><i data-lucide="sparkles"></i></div>
+          <h3>Responsive Engine</h3>
+          <p>Lightweight styles compiling with zero lag or bloat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Prototype Section -->
+  <section class="section" id="prototypes" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge">Platform Sandbox</span>
+        <h2>Interactive Product Prototypes</h2>
+        <p>Experience the actual working ecosystem. Launch the prototypes in new tabs to observe live local storage synchronization!</p>
+      </div>
+      
+      <div class="product-previews reveal-up">
+        <!-- Customer view -->
+        <div class="prototype-card">
+          <div class="prototype-info">
+            <h3>Customer ordering menu</h3>
+            <p>Responsive mobile web menu representing the user interface for guests sitting at Table 04.</p>
+            <a href="customer.html" target="_blank" class="btn btn-primary">Open Guest Menu <i data-lucide="external-link"></i></a>
+          </div>
+          <div class="prototype-frame-container">
+            <div style="width:140px; height:280px; background:#0f172a; border-radius:24px; border:6px solid #1e293b; overflow:hidden; padding:10px;">
+              <div style="width:100%; height:100%; background:var(--bg-pure); font-size:0.5rem; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center;">
+                <i data-lucide="smartphone" style="width:24px; color:var(--primary); margin-bottom:8px;"></i>
+                <div style="font-weight:700;">Gourmet Garden</div>
+                <div style="font-size:0.4rem; color:var(--text-muted); margin-top:2px;">Table 04</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Chef view -->
+        <div class="prototype-card">
+          <div class="prototype-info">
+            <h3>Chef Kitchen Dashboard</h3>
+            <p>Tablet/laptop dashboard for cooking staff. Update tickets and sync statuses instantly to customers.</p>
+            <a href="chef.html" target="_blank" class="btn btn-secondary">Open Chef Workspace <i data-lucide="external-link"></i></a>
+          </div>
+          <div class="prototype-frame-container">
+            <div style="width:260px; height:160px; background:#1e293b; border-radius:12px; border:6px solid #334155; overflow:hidden; padding:10px;">
+              <div style="width:100%; height:100%; background:var(--bg-soft); font-size:0.45rem; display:flex; flex-direction:column; justify-content:space-between;">
+                <div style="border-bottom:1px solid var(--border-light); padding-bottom:4px; font-weight:700;">Active Kitchen Board</div>
+                <div style="display:flex; gap:4px; flex-grow:1; margin-top:4px;">
+                  <div style="flex:1; background:var(--bg-pure); border-radius:4px; padding:3px;">Table 04</div>
+                  <div style="flex:1; background:var(--bg-pure); border-radius:4px; padding:3px;">Table 01</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Restaurant Control Center & Floor Map Preview -->
+  <section class="section">
+    <div class="container">
+      
+      <!-- Control Center statistics -->
+      <div class="control-center-grid reveal-up" style="margin-bottom:8rem;">
+        <div class="cc-info">
+          <span class="badge">Management Hub</span>
+          <h2>Smart Restaurant Control Center</h2>
+          <p style="margin-bottom:1.5rem;">Access total analytical summaries in real-time. View daily revenue graphs, average service speeds, and customer ratings from a central SaaS landing interface.</p>
+          <a href="dashboard.html" target="_blank" class="btn btn-outline">Launch Full Admin Center <i data-lucide="arrow-right"></i></a>
+        </div>
+        
+        <div class="cc-preview-card">
+          <div class="cc-header">
+            <span style="font-weight:800; color:var(--primary); font-size:1.1rem;">Restaurant Analytics</span>
+            <span class="badge" style="margin-bottom:0; font-size:0.75rem;">Live Sync</span>
+          </div>
+          
+          <div class="cc-grid">
+            <div class="cc-stat-box">
+              <div class="num">$1,540</div>
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Today's Revenue</div>
+            </div>
+            <div class="cc-stat-box">
+              <div class="num">12</div>
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Active Tables</div>
+            </div>
+            <div class="cc-stat-box">
+              <div class="num">9.8m</div>
+              <div style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Avg. Cook Speed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Floor Layout preview -->
+      <div class="section-header reveal-up">
+        <span class="badge orange">Dining Room Floor Map</span>
+        <h2>Digital Restaurant Table Layout</h2>
+        <p>A top-view graphical floor plan illustrating active table orders. Click on any table to view current mock order summaries, download its dedicated QR code, or launch the guest menu.</p>
+      </div>
+      
+      <div class="floor-layout-card reveal-up">
+        <div class="floor-grid">
+          <div class="table-element table-available" data-table="1" data-status="available">
+            <span class="table-num">Table 01</span>
+            <span class="table-status">Available</span>
+          </div>
+          <div class="table-element table-occupied" data-table="2" data-status="occupied">
+            <span class="table-num">Table 02</span>
+            <span class="table-status">Browsing</span>
+          </div>
+          <div class="table-element table-order-placed" data-table="4" data-status="order placed">
+            <span class="table-num">Table 04</span>
+            <span class="table-status">Order Placed</span>
+          </div>
+          <div class="table-element table-available" data-table="8" data-status="available">
+            <span class="table-num">Table 08</span>
+            <span class="table-status">Available</span>
+          </div>
+        </div>
+        
+        <div style="text-align:center; margin-top:3rem;">
+          <a href="layout.html" target="_blank" class="btn btn-outline">Launch Full Floor Manager</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Animated Kitchen Workflow -->
+  <section class="section" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge">Operational Kanban</span>
+        <h2>Animated Kitchen Workflow</h2>
+        <p>Observe order cards shifting status automatically as the chef completes preparation phases. Simulated in real-time below.</p>
+      </div>
+      
+      <div class="kanban-board reveal-up">
+        <!-- New Orders -->
+        <div class="kanban-col" id="kanban-new">
+          <h3><span>New Tickets</span></h3>
+        </div>
+        <!-- Preparing -->
+        <div class="kanban-col" id="kanban-preparing">
+          <h3><span>Preparing</span></h3>
+        </div>
+        <!-- Ready -->
+        <div class="kanban-col" id="kanban-ready">
+          <h3><span>Ready to Serve</span></h3>
+        </div>
+        <!-- Served -->
+        <div class="kanban-col" id="kanban-served">
+          <h3><span>Served / Clear</span></h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before vs After Comparison -->
+  <section class="section" id="before-after">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge orange">Operations Audit</span>
+        <h2>Traditional vs QR-Powered Operations</h2>
+        <p>Contrast traditional guest-service delays with the efficiency of our SaaS network workflow.</p>
+      </div>
+      
+      <div class="comparison-grid reveal-up">
+        <div class="comp-card traditional">
+          <h3 style="color:#ef4444; font-size:1.5rem; margin-bottom:1rem;">Traditional Restaurant</h3>
+          <p>Fraught with communication bottlenecks, manual coordination, and order mistakes.</p>
+          <ul class="comp-list traditional">
+            <li><i data-lucide="x-circle"></i> Wait for host to allocate menus and water</li>
+            <li><i data-lucide="x-circle"></i> Flag down server to submit appetizer orders</li>
+            <li><i data-lucide="x-circle"></i> Manual order entry errors at POS terminal</li>
+            <li><i data-lucide="x-circle"></i> High delay times during kitchen preparation updates</li>
+            <li><i data-lucide="x-circle"></i> Flag server down again to print final bill checkout</li>
+          </ul>
+        </div>
+        
+        <div class="comp-card modern">
+          <h3 style="color:#10b981; font-size:1.5rem; margin-bottom:1rem;">Our QR System</h3>
+          <p>Optimized guest flow designed to increase sales velocity and customer reviews.</p>
+          <ul class="comp-list modern">
+            <li><i data-lucide="check-circle"></i> Instant table seating and scanning</li>
+            <li><i data-lucide="check-circle"></i> Rich menu interface loaded with filters</li>
+            <li><i data-lucide="check-circle"></i> Order goes straight to kitchen in milliseconds</li>
+            <li><i data-lucide="check-circle"></i> Live smartphone notifications on dish cooking status</li>
+            <li><i data-lucide="check-circle"></i> Instant contactless check settlement option</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge">Value Proposition</span>
+        <h2>Restaurant Business Benefits</h2>
+        <p>Maximize your restaurant's commercial throughput with minimal hardware overhead.</p>
+      </div>
+      
+      <div class="benefits-grid reveal-up">
+        <div class="benefit-card">
+          <div class="benefit-icon"><i data-lucide="zap"></i></div>
+          <h3>Fast Ordering</h3>
+          <p>Orders reach cooking lines within seconds of guest intent.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i data-lucide="smile"></i></div>
+          <h3>Joyful Customers</h3>
+          <p>Eliminate long wait times for ordering and checkout prints.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i data-lucide="users"></i></div>
+          <h3>Efficient Staff</h3>
+          <p>Servers focus on delivering hot meals rather than writing order tickets.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><i data-lucide="alert-triangle"></i></div>
+          <h3>Zero Clerical Errors</h3>
+          <p>Customer specifies order options, eliminating server input mistakes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Future Roadmap -->
+  <section class="section" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge orange">Product Vision</span>
+        <h2>Future Development Roadmap</h2>
+        <p>Observe current capabilities along with planned feature releases for our SaaS platform.</p>
+      </div>
+      
+      <div class="roadmap-timeline reveal-up">
+        <div class="roadmap-col">
+          <h2 style="font-size:1.75rem; margin-bottom:2rem; font-weight:800;">Current Release</h2>
+          <div class="roadmap-item">
+            <div class="roadmap-card">
+              <h3>QR Ordering Core</h3>
+              <ul>
+                <li>Responsive mobile ordering guest menu</li>
+                <li>Live ticket routing to Chef Kanban columns</li>
+                <li>Digital layout floor tracking integration</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div class="roadmap-col soon">
+          <h2 style="font-size:1.75rem; margin-bottom:2rem; font-weight:800; color:var(--secondary);">Coming Soon</h2>
+          <div class="roadmap-item">
+            <div class="roadmap-card">
+              <h3>AI Recommendations</h3>
+              <ul>
+                <li>Suggest drink pairings and sides based on cart</li>
+                <li>Advanced waiter management dashboards</li>
+                <li>Loyalty programs and discount codes system</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge">Simple Pricing</span>
+        <h2>Plans That Scale With Your Restaurant</h2>
+        <p>No hidden fees. No long contracts. Start free and upgrade as your business grows.</p>
+      </div>
+      
+      <div class="pricing-grid reveal-up">
+        <!-- Starter Plan -->
+        <div class="pricing-card">
+          <div class="pricing-plan-name">Starter</div>
+          <div class="pricing-plan-desc">Perfect for small cafés and single-location restaurants getting started.</div>
+          <div class="pricing-amount">
+            <span class="pricing-currency">$</span>
+            <span class="pricing-value">0</span>
+            <span class="pricing-period">/month</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i data-lucide="check"></i> Up to 10 tables</li>
+            <li><i data-lucide="check"></i> QR code generation</li>
+            <li><i data-lucide="check"></i> Digital menu builder</li>
+            <li><i data-lucide="check"></i> Basic order dashboard</li>
+            <li class="disabled"><i data-lucide="x"></i> Analytics & reports</li>
+            <li class="disabled"><i data-lucide="x"></i> Multi-location support</li>
+          </ul>
+          <a href="#contact" class="pricing-cta pricing-cta-outline">Get Started Free</a>
+        </div>
+        
+        <!-- Professional Plan (Popular) -->
+        <div class="pricing-card popular">
+          <div class="pricing-popular-badge">Most Popular</div>
+          <div class="pricing-plan-name">Professional</div>
+          <div class="pricing-plan-desc">For growing restaurants needing real-time kitchen management and analytics.</div>
+          <div class="pricing-amount">
+            <span class="pricing-currency">$</span>
+            <span class="pricing-value">49</span>
+            <span class="pricing-period">/month</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i data-lucide="check"></i> Unlimited tables</li>
+            <li><i data-lucide="check"></i> Chef Kanban dashboard</li>
+            <li><i data-lucide="check"></i> Live order tracking</li>
+            <li><i data-lucide="check"></i> Floor layout manager</li>
+            <li><i data-lucide="check"></i> Revenue analytics</li>
+            <li><i data-lucide="check"></i> Priority email support</li>
+          </ul>
+          <a href="#contact" class="pricing-cta pricing-cta-primary">Start 14-Day Trial</a>
+        </div>
+        
+        <!-- Enterprise Plan -->
+        <div class="pricing-card">
+          <div class="pricing-plan-name">Enterprise</div>
+          <div class="pricing-plan-desc">For restaurant chains and franchises with multi-location requirements.</div>
+          <div class="pricing-amount">
+            <span class="pricing-currency">$</span>
+            <span class="pricing-value">149</span>
+            <span class="pricing-period">/month</span>
+          </div>
+          <ul class="pricing-features">
+            <li><i data-lucide="check"></i> Everything in Professional</li>
+            <li><i data-lucide="check"></i> Multi-location dashboard</li>
+            <li><i data-lucide="check"></i> API & POS integrations</li>
+            <li><i data-lucide="check"></i> Custom branding</li>
+            <li><i data-lucide="check"></i> Dedicated account manager</li>
+            <li><i data-lucide="check"></i> 24/7 phone support</li>
+          </ul>
+          <a href="#contact" class="pricing-cta pricing-cta-outline">Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge">Customer Success</span>
+        <h2>What Restaurant Owners Say</h2>
+        <p>Hear from general managers and directors who optimized their diners using our platform.</p>
+      </div>
+      
+      <div class="testimonials-grid reveal-up">
+        <div class="testimonial-card">
+          <div>
+            <div class="t-rating">★★★★★</div>
+            <p class="t-review">"Wait times dropped from 15 minutes to under 8. Tables are cleared faster and customers love scanning their menus."</p>
+          </div>
+          <div class="t-profile">
+            <div class="t-avatar"><i data-lucide="user" style="width:100%; height:100%; padding:0.5rem; color:var(--primary);"></i></div>
+            <div>
+              <div class="t-name">Marcus Vance</div>
+              <div class="t-role">GM, Bistro Verdi</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div>
+            <div class="t-rating">★★★★★</div>
+            <p class="t-review">"Chef ticket errors dropped to zero. Order details route directly from customer phones to our kitchen screen."</p>
+          </div>
+          <div class="t-profile">
+            <div class="t-avatar"><i data-lucide="user" style="width:100%; height:100%; padding:0.5rem; color:var(--primary);"></i></div>
+            <div>
+              <div class="t-name">Elena Rostova</div>
+              <div class="t-role">Executive Chef, The Nook</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div>
+            <div class="t-rating">★★★★★</div>
+            <p class="t-review">"Setup was incredibly easy. We printed our custom QR codes, stuck them to the tables, and were live in one afternoon."</p>
+          </div>
+          <div class="t-profile">
+            <div class="t-avatar"><i data-lucide="user" style="width:100%; height:100%; padding:0.5rem; color:var(--primary);"></i></div>
+            <div>
+              <div class="t-name">Derrick Smith</div>
+              <div class="t-role">Owner, Grill & Chill</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" id="faq" style="background:var(--bg-soft);">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="badge orange">Common Inquiries</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Understand the technical and operational setups required to launch.</p>
+      </div>
+      
+      <div class="faq-list reveal-up">
+        <div class="faq-item">
+          <button class="faq-question">How does QR ordering work? <i data-lucide="chevron-down"></i></button>
+          <div class="faq-answer">Customers sit at a table, scan a QR code using their default smartphone camera, browse the menu in their web browser, and place orders directly. The kitchen dashboard updates instantly.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Do customers need to install an app? <i data-lucide="chevron-down"></i></button>
+          <div class="faq-answer">No! The platform runs entirely inside the guest's default browser (Safari, Chrome, etc.) as a high-performance web interface, ensuring frictionless adoption.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Can restaurants customize the menu? <i data-lucide="chevron-down"></i></button>
+          <div class="faq-answer">Yes, our cloud-hosted SaaS administrator center allows managers to edit item availability, upload food images, adjust pricing scales, and customize styles within seconds.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">Does it work on all smartphones? <i data-lucide="chevron-down"></i></button>
+          <div class="faq-answer">Yes, the guest menu layout is optimized for iOS and Android, scaling seamlessly on all screen dimensions.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width CTA Banner -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-inner reveal-up">
+        <h2>Ready to Transform Your Restaurant?</h2>
+        <p>Join 850+ restaurants already using Smart QR Dine to streamline operations, eliminate order errors, and delight customers with a contactless experience.</p>
+        <div class="cta-btns">
+          <a href="#interactive-demo" class="cta-btn-white"><i data-lucide="play-circle" style="width:20px;height:20px;"></i> Try Live Demo</a>
+          <a href="#contact" class="cta-btn-ghost"><i data-lucide="mail" style="width:20px;height:20px;"></i> Contact Sales</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info-panel reveal-up">
+        <div class="chef-header-title">
+          <span class="badge">Get in Touch</span>
+          <h2>Connect with Our Sales Engineers</h2>
+          <p>Ready to deploy contactless ordering in your workspace? Drop us a line or visit our main office.</p>
+        </div>
+        
+        <ul class="contact-details">
+          <li class="contact-item-detail">
+            <div class="contact-icon-wrapper"><i data-lucide="mail"></i></div>
+            <div>
+              <h4 style="font-weight:700; color:var(--primary);">Email Sales</h4>
+              <p>sales@smartqrdine.com</p>
+            </div>
+          </li>
+          <li class="contact-item-detail">
+            <div class="contact-icon-wrapper"><i data-lucide="phone"></i></div>
+            <div>
+              <h4 style="font-weight:700; color:var(--primary);">Call Office</h4>
+              <p>+1 (555) 234-5678</p>
+            </div>
+          </li>
+          <li class="contact-item-detail">
+            <div class="contact-icon-wrapper"><i data-lucide="map-pin"></i></div>
+            <div>
+              <h4 style="font-weight:700; color:var(--primary);">HQ Address</h4>
+              <p>100 Pine Street, Suite 2400, San Francisco, CA</p>
+            </div>
+          </li>
+        </ul>
+        
+        <div class="contact-socials">
+          <a href="#" class="social-circle"><i data-lucide="twitter"></i></a>
+          <a href="#" class="social-circle"><i data-lucide="linkedin"></i></a>
+          <a href="#" class="social-circle"><i data-lucide="instagram"></i></a>
+        </div>
+      </div>
+      
+      <div class="contact-form-panel reveal-up">
+        <form onsubmit="event.preventDefault(); alert('Demo message successfully routed! our sales rep will email you shortly.');">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" required placeholder="e.g. Alex Mercer">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Restaurant Name</label>
+            <input type="text" class="form-input" required placeholder="e.g. The Green Olive Bistro">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Business Email</label>
+            <input type="email" class="form-input" required placeholder="alex@greenolive.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input" style="height:120px; resize:none;" required placeholder="Tell us about your restaurant layout and tables..."></textarea>
+          </div>
+          
+          <button class="btn btn-primary" style="width:100%;">Submit Demo Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Professional Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-col footer-about">
+          <a href="#" class="logo" style="margin-bottom:1.5rem;">
+            <div class="logo-icon">QR</div>
+            <span>Smart QR Dine</span>
+          </a>
+          <p>A high-performance contactless dining ecosystem designed to maximize ticket size and table turnover.</p>
+        </div>
+        
+        <div class="footer-col">
+          <h4>SaaS Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#prototypes">Interactive Sandbox</a></li>
+            <li><a href="dashboard.html">Admin Portal</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#faq">Frequently Asked Questions</a></li>
+            <li><a href="#contact">Contact Support</a></li>
+            <li><a href="#">Knowledge Base</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Smart QR Restaurant Ordering System. All Rights Reserved.</p>
+        <p>Built with Premium HTML/CSS/JS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal floor table detail pop-ups (referenced in script.js) -->
+  <div class="modal-overlay" id="table-modal">
+    <div class="modal-content">
+      <button class="modal-close"><i data-lucide="x"></i></button>
+      <h3 id="modal-tnum" style="font-size: 1.75rem; margin-bottom: 0.5rem;">Table 04</h3>
+      <span class="badge" id="modal-tstatus" style="margin-bottom:1.5rem;">Active</span>
+      
+      <div style="border-top: 1px solid var(--border-light); padding-top: 1.5rem; margin-bottom: 1.5rem;">
+        <h4 style="font-size:0.95rem; color:var(--primary); margin-bottom: 0.5rem; font-weight:700;">Live Cart Summary</h4>
+        <div id="modal-titems">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+      
+      <div style="display:flex; flex-direction:column; gap:0.75rem;">
+        <a id="modal-tqr" href="customer.html?table=4" target="_blank" class="btn btn-primary" style="font-size:0.95rem; padding: 0.75rem;">
+          <i data-lucide="qr-code" style="width:16px;"></i> Scan Table QR (Demo Menu)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Additional scroll listener to change experience phone screen
+    window.addEventListener('scroll', () => {
+      const stepCards = document.querySelectorAll('.exp-step-card');
+      const screen = document.getElementById('exp-screen');
+      const screenTitle = document.getElementById('exp-screen-title');
+      const screenDesc = document.getElementById('exp-screen-desc');
+      const icon = document.getElementById('exp-icon');
+      
+      const stepData = [
+        { title: "Table Seated", desc: "Guest selects Table 04 and sits down.", icon: "users" },
+        { title: "Scan QR", desc: "Camera focuses on the table's digital code.", icon: "qr-code" },
+        { title: "Browser Menu", desc: "Loading Gourmet Garden contactless portal...", icon: "globe" },
+        { title: "Cart Submission", desc: "1x Mushroom Burger added. Sent to Kitchen.", icon: "shopping-bag" },
+        { title: "Kitchen Processing", desc: "Chef marks Table 04 order as 'Preparing'.", icon: "flame" },
+        { title: "Order Served", desc: "Delivered to Table 04. Speed: 8.5 minutes.", icon: "party-popper" }
+      ];
+
+      stepCards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.6 && rect.bottom > window.innerHeight * 0.4) {
+          stepCards.forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          
+          // Update phone preview screen content dynamically
+          screenTitle.textContent = stepData[idx].title;
+          screenDesc.textContent = stepData[idx].desc;
+          icon.setAttribute('data-lucide', stepData[idx].icon);
+          
+          // Re-initialize icon
+          lucide.createIcons();
+        }
+      });
+      
+      // Update story timeline bar height
+      const timeline = document.querySelector('.story-timeline');
+      if (timeline) {
+        const timelineRect = timeline.getBoundingClientRect();
+        const items = document.querySelectorAll('.story-item');
+        
+        let progress = 0;
+        items.forEach(item => {
+          const itemRect = item.getBoundingClientRect();
+          if (itemRect.top < window.innerHeight * 0.7) {
+            item.classList.add('active');
+            progress = item.getAttribute('data-progress');
+          } else {
+            item.classList.remove('active');
+          }
+        });
+        
+        document.getElementById('timeline-prog').style.height = `${progress}%`;
+      }
+    });
+
+    // Run first layout rendering
+    lucide.createIcons();
+  </script>
+  
+  <script src="/script.js"></script>
+</body>
+</html>
